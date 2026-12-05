@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="QLCHDienThoai.BUS/QLCHDienThoai.BUS.csproj" />
+  <Project Path="QLCHDienThoai.DAL/QLCHDienThoai.DAL.csproj" />
+  <Project Path="QLCHDienThoai.DTO/QLCHDienThoai.DTO.csproj" />
+  <Project Path="QLCHDienThoai.GUI/QLCHDienThoai.GUI.csproj" />
+  <Project Path="QLCHDienThoai.Reports/QLCHDienThoai.Reports.csproj" Id="da1d39c0-6924-497a-a908-9ebac2e98825" />
+</Solution>

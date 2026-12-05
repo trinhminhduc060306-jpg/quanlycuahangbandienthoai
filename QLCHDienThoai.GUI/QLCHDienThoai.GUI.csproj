@@ -1,0 +1,41 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ReferencePath>C:\Program Files (x86)\SAP BusinessObjects\Crystal Reports for .NET Framework 4.0\Common\SAP BusinessObjects Enterprise XI 4.0\win64_x64\dotnet\</ReferencePath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="Images\**" />
+    <EmbeddedResource Remove="Images\**" />
+    <None Remove="Images\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="ClosedXML" Version="0.105.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\QLCHDienThoai.BUS\QLCHDienThoai.BUS.csproj" />
+    <ProjectReference Include="..\QLCHDienThoai.DTO\QLCHDienThoai.DTO.csproj" />
+    <ProjectReference Include="..\QLCHDienThoai.Reports\QLCHDienThoai.Reports.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Service Include="{c0c07587-41a7-46c8-8fbd-3f9c8ebe2ddc}" />
+  </ItemGroup>
+
+  <Target Name="DeployCrystalReports" AfterTargets="Build">
+    <ItemGroup>
+      <CrystalReportsOutputFiles Include="..\QLCHDienThoai.Reports\bin\$(Configuration)\**\*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(CrystalReportsOutputFiles)"
+          DestinationFiles="@(CrystalReportsOutputFiles->'$(TargetDir)Reports\%(RecursiveDir)%(Filename)%(Extension)')"
+          SkipUnchangedFiles="true" />
+  </Target>
+
+</Project>
